@@ -66,6 +66,7 @@ window.ISLAND_DATA = {
     { id: 'service', name: '服務處',   label: '服務範疇', icon: '🏪', color: '#6fb3d2', anchor: [-2, 1], clickable: false, building: 'civic' },
     { id: 'case',    name: '案例大街', label: '合作案例', icon: '🏙️', color: '#d98aa6', anchor: [2, 1] },
     { id: 'brand',   name: '合作足跡', label: '品牌足跡', icon: '👣', color: '#a99be0', anchor: [0, 2] },
+    { id: 'partner', name: '其他合作', label: '其他合作廠商', icon: '🤝', color: '#5fbfb3', anchor: [2, -1], clickable: false },
   ],
 
   /* ---------- 每一格內容 ----------
@@ -330,6 +331,13 @@ window.ISLAND_DATA = {
       videos: [{ label: '代表作', url: 'https://www.instagram.com/reel/DQEZO2FEUcL/' }],
       links: [{ label: '官網', url: 'https://xuanyan.com.tw/' }, { label: 'IG', url: 'https://www.instagram.com/jessica913xuan/' }],
       rel: ['svc-brandfilm'],
+    },
+    /* ===== 其他合作廠商（只有 Logo 和名字，不能點開） ===== */
+    {
+      id: 'partner-c21', cat: 'partner', pos: [2.6, -1.3], image: 'assets/clients/century21.jpg', title: '廿一包租代管', short: '廿一包租代管',
+    },
+    {
+      id: 'partner-604', cat: 'partner', pos: [1.6, -1.4], image: 'assets/clients/604moist.jpg', title: '604moist', short: '604moist',
     },
   ],
 
