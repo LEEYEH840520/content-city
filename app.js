@@ -42,6 +42,7 @@
     tools: '<path d="M4 7.5h9M17.5 7.5H20M4 16.5h3M11.5 16.5H20"/><circle cx="15.2" cy="7.5" r="2.2"/><circle cx="9.2" cy="16.5" r="2.2"/>',
     close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     mail: '<path d="M3.5 6.5h17v11h-17z"/><path d="M3.8 7l8.2 6.4L20.2 7"/>',
+    line: '<path d="M12 4c-5 0-9 3.2-9 7.2 0 3.5 3.2 6.5 7.5 7.1.3.1.7.2.8.5.1.3 0 .7 0 1 0 0-.1.6-.1.7-.1.2-.2.8.7.4.9-.4 4.9-2.9 6.7-4.9 1.5-1.6 2.4-3.2 2.4-4.8C21 7.2 17 4 12 4z" fill="currentColor" stroke="none"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>',
     video: '<path d="M3.5 6h17v12h-17z"/><path d="M10.2 9.4l4.8 2.6-4.8 2.6z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
@@ -1854,7 +1855,7 @@
       ${it.fields?.length ? `<dl class="p-fields">${it.fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
       ${it.body?.length ? `<div class="p-body">${it.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
       ${it.tags?.length ? `<div class="p-tags">${it.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
-      ${(links.length || copies.length) ? `<div class="p-links">${links.map((l) => `<a href="${esc(l.url)}" ${isExternal(l.url) ? 'target="_blank" rel="noopener"' : ''} style="--c:${c.color}">${esc(l.label)} ↗</a>`).join('')}${copies.map((cp) => `<button type="button" class="p-copy" data-copy="${esc(cp.value)}" data-label="${esc(cp.label)}" style="--c:${c.color}">${icon('copy', 15)}<span>${esc(cp.label)}</span></button>`).join('')}</div>` : ''}
+      ${(links.length || copies.length) ? `<div class="p-links">${links.map((l) => { const isLine = /line\.me/i.test(l.url); return `<a href="${esc(l.url)}" ${isLine ? 'class="is-line"' : ''} ${isExternal(l.url) ? 'target="_blank" rel="noopener"' : ''} style="--c:${c.color}">${isLine ? icon('line', 16) : ''}${esc(l.label)} ↗</a>`; }).join('')}${copies.map((cp) => `<button type="button" class="p-copy" data-copy="${esc(cp.value)}" data-label="${esc(cp.label)}" style="--c:${c.color}">${icon('copy', 15)}<span>${esc(cp.label)}</span></button>`).join('')}</div>` : ''}
       ${rel.length ? `<div class="p-rel-title">${icon('link', 16)} 協作關係 <small>${rel.length}</small></div>
         <div class="p-rel">${rel.map((r) => { const rc = catById[r.cat]; const tag = canOpen(r) ? 'button' : 'div'; return `<${tag} ${canOpen(r) ? `data-go="${esc(r.id)}"` : 'class="static"'} style="--c:${rc.color}"><i>${imageOf(r) ? `<img src="${esc(imageOf(r))}" alt="">` : `<b class="mono">${esc(initial(r))}</b>`}</i><span>${esc(r.short || r.title)}</span><small>${esc(rc.label)}</small></${tag}>`; }).join('')}</div>` : ''}
       ${showCta ? `<div class="p-cta" style="--c:${catById[itemById[contactId].cat].color}"><span>${esc(cta.text)}</span><button data-go="${esc(contactId)}">${icon('mail', 16)} ${esc(cta.button)}</button></div>` : ''}

@@ -265,10 +265,14 @@ body.paused .live { animation: none; color: var(--muted); }
 .p-tags span { font-size: 12px; background: #f1ebe5; padding: 3px 9px; border-radius: 999px; }
 .p-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .p-links a {
+  display: inline-flex; align-items: center; gap: 6px;
   text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px;
   padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--c) 30%, #fff);
+  transition: background .15s;
 }
 .p-links a:hover { background: var(--c); }
+.p-links a.is-line { background: #06c755; color: #fff; }
+.p-links a.is-line:hover { background: #05b04b; }
 .p-copy {
   display: inline-flex; align-items: center; gap: 6px;
   border: 1.5px solid color-mix(in srgb, var(--c) 55%, var(--line)); background: #fff;
