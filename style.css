@@ -269,6 +269,14 @@ body.paused .live { animation: none; color: var(--muted); }
   padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--c) 30%, #fff);
 }
 .p-links a:hover { background: var(--c); }
+.p-copy {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, var(--line)); background: #fff;
+  color: var(--ink); font-weight: 700; font-size: 13.5px;
+  padding: 7px 13px; border-radius: 999px; transition: background .15s, border-color .15s, color .15s;
+}
+.p-copy:hover { background: color-mix(in srgb, var(--c) 18%, #fff); }
+.p-copy.copied { background: var(--ink); border-color: var(--ink); color: #fff; }
 .p-rel-title { font-weight: 700; margin: 8px 0 8px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .p-rel-title small { font-family: var(--mono); color: var(--muted); }
 .p-rel { display: grid; gap: 6px; }
@@ -291,6 +299,8 @@ body.paused .live { animation: none; color: var(--muted); }
 #list { position: absolute; inset: 0; overflow-y: auto; background: var(--paper); }
 .list-inner { max-width: 980px; margin: 0 auto; padding: 80px 20px 110px; }
 body:has(#panel.open) .list-inner { padding-right: 440px; max-width: 1400px; }
+.list-filter-bar { margin-bottom: 22px; }
+.list-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .list-group { margin-bottom: 30px; }
 .list-group h3 { display: flex; align-items: center; gap: 8px; font-size: 20px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 3px solid var(--c); }
 .list-group h3 small { font-size: 13px; color: var(--muted); font-weight: 400; }
@@ -305,6 +315,7 @@ body:has(#panel.open) .list-inner { padding-right: 440px; max-width: 1400px; }
 .list-card i { font-style: normal; font-size: 26px; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--c) 30%, #fff); }
 .list-card b { display: block; margin-bottom: 3px; }
 .list-card span { font-size: 13px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.list-card.static span { display: block; -webkit-line-clamp: unset; overflow: visible; }
 body[data-view="list"] #index-card { display: none; }
 
 /* ---------- 開場導覽 ---------- */
@@ -425,7 +436,10 @@ body[data-view="list"] #index-card { display: none; }
   .p-rel button { padding: 10px 12px; }
 
   /* 清單 */
-  .list-inner { padding: calc(68px + var(--safe-t)) 14px calc(30px + var(--safe-b)); }
+  .list-inner { padding: calc(68px + var(--safe-t)) 14px calc(76px + var(--safe-b)); }
+  .list-filter-bar { margin-bottom: 16px; }
+  .list-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .list-filters::-webkit-scrollbar { display: none; }
   .list-cards { grid-template-columns: 1fr; gap: 8px; }
   .list-group h3 { font-size: 18px; }
   body:has(#panel.open) .list-inner { padding-right: 14px; padding-bottom: calc(var(--sheet) + 20px); }
@@ -452,16 +466,6 @@ body[data-view="list"] #index-card { display: none; }
 .beam { animation: beam-pulse 2.6s ease-in-out infinite; transform-box: fill-box; }
 @keyframes beam-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 body.paused .beam { animation-play-state: paused; }
-
-/* ---------- 手機：地圖上的字放大 ---------- */
-@media (max-width: 720px) {
-  .plate-text { font-size: 22px; }
-  .plate[data-id="me"] .plate-text { font-size: 24px; }
-  .district-text { font-size: 24px; }
-  .civic-title { font-size: 24px; }
-  .civic-item { font-size: 19px; }
-  .bubble-text { font-size: 16px; }
-}
 
 /* ---------- 手機：地圖上的字放大 ---------- */
 @media (max-width: 720px) {
@@ -548,36 +552,8 @@ body.paused .ferris-wheel, body.paused .plane { animation-play-state: paused; }
 body.paused #lights * { animation-play-state: paused; }
 .is-night .win { fill: #ffe39a; }
 
-#sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-#stars { position: absolute; inset: 0 0 30% 0; opacity: var(--night, 0); transition: opacity 2.5s; }
-.star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px #fff; animation: twinkle 2.6s ease-in-out infinite alternate; }
-.star.big { width: 3px; height: 3px; }
 @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
-#sun, #moon { position: absolute; transform: translate(-50%, -50%); transition: left 2.5s ease, top 2.5s ease, opacity 2s; }
-#sun {
-  width: 46px; height: 46px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 36%, #fff6c6 0 22%, #ffd54a 23%);
-  border: 2.5px solid #5b4636; box-shadow: 0 0 0 7px rgba(255, 213, 74, .35), 0 0 36px 14px rgba(255, 200, 80, .45);
-}
-#sun::before {
-  content: ''; position: absolute; inset: -16px; border-radius: 50%; z-index: -1;
-  background: repeating-conic-gradient(rgba(255, 196, 64, .85) 0 7deg, transparent 7deg 30deg);
-  -webkit-mask: radial-gradient(circle, transparent 0 58%, #000 59% 100%); mask: radial-gradient(circle, transparent 0 58%, #000 59% 100%);
-  animation: sun-spin 40s linear infinite;
-}
 @keyframes sun-spin { to { transform: rotate(360deg); } }
-#moon {
-  width: 38px; height: 38px; border-radius: 50%; background: #fdf3cf; border: 2.5px solid #5b4636;
-  box-shadow: 0 0 26px 8px rgba(253, 243, 207, .35);
-  overflow: hidden;
-}
-/* 月相：用一個深色圓遮住，滿月時移開 */
-#moon::after {
-  content: ''; position: absolute; inset: -2px; border-radius: 50%; background: rgba(40, 52, 105, .88);
-  transform: translateX(var(--moonx, -105%));
-}
-#moon::before { content: ''; position: absolute; width: 7px; height: 7px; left: 9px; top: 14px; border-radius: 50%; background: rgba(200, 186, 140, .55); box-shadow: 13px 6px 0 -1px rgba(200, 186, 140, .5); }
-body.paused #sun::before, body.paused .star { animation-play-state: paused; }
 
 .time-btn {
   height: 38px; border: 0; border-radius: 999px; background: var(--paper); box-shadow: var(--shadow);
@@ -591,8 +567,6 @@ body.paused #sun::before, body.paused .star { animation-play-state: paused; }
 @media (max-width: 720px) {
   .time-btn { height: 36px; padding: 0 10px; font-size: 15px; }
   .time-btn span { font-size: 12px; }
-  #sun { width: 36px; height: 36px; }
-  #moon { width: 30px; height: 30px; }
 }
 
 /* 上方列：不換行；手機版「地圖／清單」只留圖示，才不會擠到兩行、蓋住索引卡 */

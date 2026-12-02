@@ -40,7 +40,7 @@ window.ISLAND_DATA = {
     {
       kicker: 'HOW TO / 02',
       title: '這是一座內容城市',
-      text: '每一棟建築是一項職能、一個理念或一個合作案例；內容越豐富，大樓蓋得越高。建築之間的線，代表它們在實戰中如何互相支援。',
+      text: '這座拼圖島收錄了我的個人介紹、經營理念、合作案例與品牌足跡，左側看板則整理了核心職能與服務範疇。點選任一建築或木片就能看詳細成果與代表作，也能在下方工具列打開「協作線」看見彼此的連結。',
     },
     {
       kicker: 'START / 03',
@@ -85,9 +85,10 @@ window.ISLAND_DATA = {
    *   fields   [[標題, 內容]] 條列資訊
    *   body     [段落, 段落...] 長文
    *   tags     [標籤...]
-   *   videos   [{ label, url }] 代表作影片，會直接嵌在面板裡（點了才載入）
-   *            支援 YouTube、Instagram Reels、Facebook Reels 的網址
+   *   videos   [{ label, url, thumb }] 代表作影片，會直接嵌在面板裡（點了才載入）
+   *            支援 YouTube、Instagram Reels、Facebook Reels 的網址；thumb 可選填自訂封面圖路徑
    *   links    [{ label, url }] 外部連結（url 空白就不顯示）
+   *   copy     [{ label, value }] 一鍵複製按鈕（例如 Line ID、信箱）
    *   rel      [相關格子的 id...] 協作線
    */
   items: [
@@ -107,7 +108,7 @@ window.ISLAND_DATA = {
         '至今，我已累積超過 1,000 部影片的實戰量能，經驗橫跨教育培訓、科技、醫美、房地產及消費品牌等多元領域。這種跨產業的歷練，使我具備敏銳的角色 IP 定位能力，能根據不同產業痛點進行內容編導，確保影片不僅吸睛，更能為品牌創造實質的營收轉化。',
       ],
       tags: ['教育培訓', '科技', '醫美', '房地產', '消費品牌'],
-      rel: ['contact'],
+      rel: ['philosophy', 'contact', 'case-mingli', 'case-catherine'],
     },
 
     /* ===== 郵局 ===== */
@@ -120,10 +121,16 @@ window.ISLAND_DATA = {
         ['電話 / Line ID', '0980-680-452'],
         ['信箱', 'As4102054019@gmail.com'],
         ['地區', '雙北地區'],
+        ['合作流程', '01 免費初步諮詢 → 02 IP 定位與企劃 → 03 拍攝剪輯製作 → 04 上架與數據覆盤'],
       ],
       links: [
+        { label: '加 LINE 聊聊', url: 'https://line.me/ti/p/~0980680452' },
         { label: '寄信給我', url: 'mailto:As4102054019@gmail.com' },
         { label: '撥打電話', url: 'tel:0980680452' },
+      ],
+      copy: [
+        { label: '複製 Line ID', value: '0980680452' },
+        { label: '複製信箱', value: 'As4102054019@gmail.com' },
       ],
     },
 
@@ -200,13 +207,14 @@ window.ISLAND_DATA = {
       subtitle: '「把最無聊的電信話題，變成最有趣的流量素材。」',
       stats: [
         { value: '200 萬+', label: '最高自然流量' },
-        { value: '2.7 萬+', label: '社群粉絲' },
+        { value: '2.7 萬+', label: '跨平台總粉絲' },
         { value: '8,887', label: 'IG 粉絲' },
       ],
       fields: [
         ['角色定位', '創業老闆、搞笑活潑的運動員、十年電信資深專家。'],
         ['關鍵操作', '以搞笑短劇與創意情境包裝枯燥的電信知識，利用二手手機回收價策略成功引導客戶回店。'],
       ],
+      tags: ['IP 定位', '企劃腳本', '短影片製作'],
       videos: [{ label: '代表作', url: 'https://www.instagram.com/reel/DPLIO-DEyoV/' }],
       links: [{ label: 'IG', url: 'https://www.instagram.com/mingli.tw/' }, { label: 'FB', url: 'https://www.facebook.com/profile.php?id=100063985424071' }],
       rel: ['skill-script', 'svc-short'],
@@ -225,6 +233,7 @@ window.ISLAND_DATA = {
         ['角色定位', '14 年培訓經驗資深業務、演說家、創業者。'],
         ['關鍵操作', '為不同平台設計差異化主題（業務力 / 幸福人生 / AI 教學），透過短影音精準導流至活動報名。'],
       ],
+      tags: ['帳號矩陣代操', '短影片製作', '活動導流'],
       links: [{ label: 'TikTok', url: 'https://www.tiktok.com/@haa00014' }, { label: 'IG', url: 'https://www.instagram.com/no1speaker_kevin/' }, { label: 'FB', url: 'https://www.facebook.com/topspeakerkevin' }],
       rel: ['skill-account', 'svc-short'],
     },
@@ -241,6 +250,7 @@ window.ISLAND_DATA = {
         ['角色定位', '在美華人、醫美與房地產專業、敢講敢玩的強勢女力。'],
         ['關鍵操作', '題材橫跨餐廳探店、人生觀分享與街頭互動，結合 AI 工具優化腳本與熱門題材分析。'],
       ],
+      tags: ['IP 定位', 'AI 腳本策略', '帳號代操'],
       videos: [{ label: '代表作', url: 'https://www.instagram.com/reel/DTe0OX0jxa0/' }],
       links: [{ label: 'IG 主帳', url: 'https://www.instagram.com/catherineeeeh/' }, { label: 'Threads', url: 'https://www.threads.com/@catherineeeeh' }],
       rel: ['skill-ai', 'skill-account'],
@@ -258,6 +268,7 @@ window.ISLAND_DATA = {
         ['角色定位', '超級業務、專業講師、接地氣的大姊頭。'],
         ['關鍵操作', '用影片說故事，傳遞真實的業務職人精神，將個人特質品牌化。'],
       ],
+      tags: ['IP 定位', '企劃腳本', '短影片製作'],
       videos: [{ label: '代表作', url: 'https://www.facebook.com/reel/1298572688575510' }],
       links: [{ label: 'FB', url: 'https://www.facebook.com/nanalovestoyota' }],
       rel: ['skill-script'],
@@ -274,6 +285,7 @@ window.ISLAND_DATA = {
         ['關鍵操作', '共同經營 2.5 年，以「學習 + 綜藝」呈現釣魚主題，大幅提升內容娛樂性。'],
         ['品牌合作', '與知名品牌「漁拓釣具」達成優質長期合作。'],
       ],
+      tags: ['頻道共創', 'YouTube 長影片', '拍攝剪輯'],
       videos: [{ label: '代表作', url: 'https://www.youtube.com/watch?v=5AMUTDjxPiM' }],
       links: [{ label: 'YouTube', url: 'https://www.youtube.com/@bar6673' }],
       rel: ['me', 'svc-youtube', 'skill-shoot'],
@@ -289,6 +301,7 @@ window.ISLAND_DATA = {
         ['角色定位', '光頭老闆、銀行產業專家。'],
         ['關鍵操作', '將枯燥的專業知識以輕鬆語氣呈現，拉近與觀眾距離；影像素材應用於廣告投放。'],
       ],
+      tags: ['YouTube 長影片', '影像製作', '廣告投放素材'],
       videos: [{ label: '代表作', url: 'https://www.youtube.com/watch?v=B_C1__dfq3A' }],
       links: [{ label: 'YouTube', url: 'https://www.youtube.com/@houseloantw/videos' }],
       rel: ['svc-youtube', 'skill-ads'],
@@ -301,6 +314,7 @@ window.ISLAND_DATA = {
         ['角色定位', 'iPad 周邊產品第一品牌，涵蓋觸控筆、保護殼等。'],
         ['關鍵操作', '製作品牌形象行銷片與直播切片，作為廣告行銷的核心素材。'],
       ],
+      tags: ['形象影片', '直播切片', '廣告投放素材'],
       links: [{ label: '官網', url: 'https://www.eipstore.com.tw/' }],
       rel: ['svc-brandfilm', 'skill-ads'],
     },
@@ -313,6 +327,7 @@ window.ISLAND_DATA = {
         { value: '4.02 萬', label: 'YouTube 訂閱' },
         { value: '1.78 萬', label: 'IG 粉絲' },
       ],
+      tags: ['純後製剪輯', '美食視覺'],
       videos: [{ label: '代表作', url: 'https://www.youtube.com/watch?v=JkQ76hIHX8s' }],
       links: [{ label: 'YouTube', url: 'https://www.youtube.com/@SPICES_JOURNEY_REX' }, { label: 'IG', url: 'https://www.instagram.com/spices_jny/' }],
       rel: ['skill-shoot'],
@@ -321,6 +336,7 @@ window.ISLAND_DATA = {
       id: 'brand-ecpro', cat: 'brand', icon: '💼', image: 'assets/clients/ecpro.jpg', asOf: '2026/11/06', title: 'ecpro.tw（林克威）', short: 'ecpro.tw',
       summary: '創業顧問與網路行銷相關知識影片，精準傳遞專業權威感。',
       stats: [{ value: '14.3 萬', label: 'IG 粉絲' }],
+      tags: ['純後製剪輯', '知識型影音'],
       links: [{ label: 'IG', url: 'https://www.instagram.com/ecpro.tw/' }],
       rel: ['skill-shoot'],
     },
@@ -328,6 +344,7 @@ window.ISLAND_DATA = {
       id: 'brand-xuanyan', cat: 'brand', icon: '🌸', image: 'assets/clients/xuanyan.jpg', asOf: '2026/11/06', title: '瑄燕（書瑄 Jessica）', short: '瑄燕',
       summary: '品牌經營者的個人品牌形象視覺打造。',
       stats: [{ value: '1.23 萬', label: 'IG 粉絲' }],
+      tags: ['純後製剪輯', '個人品牌形象'],
       videos: [{ label: '代表作', url: 'https://www.instagram.com/reel/DQEZO2FEUcL/' }],
       links: [{ label: '官網', url: 'https://xuanyan.com.tw/' }, { label: 'IG', url: 'https://www.instagram.com/jessica913xuan/' }],
       rel: ['svc-brandfilm'],
@@ -350,7 +367,7 @@ window.ISLAND_DATA = {
     { text: '釣魚BAR 與漁拓釣具達成長期合作', id: 'case-fishingbar' },
     { text: '好事貸頻道累積 6.59 萬訂閱', id: 'case-haoshidai' },
     { text: 'eiP 廣告素材創造數千萬營收', id: 'case-eip' },
-    { text: 'AI 工坊正在分析本週熱門題材', id: 'skill-ai' },
+    { text: '以 AI 策略分析本週熱門題材（錢嫂系列）', id: 'case-catherine' },
     { text: '剪輯室累計作品超過 1,000 部', id: 'me' },
   ],
 };

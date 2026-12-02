@@ -49,7 +49,7 @@ assets/      圖片（avatar.jpg 是大頭照）
 
 **城市動物**：貓、狗、水豚、鴿子、斑鳩、鸚鵡會自動出現在公園和廣場，點牠們會叫一聲。下方工具列「🐾 動物」可以隱藏。
 
-**代表作影片**：在那一格加 `videos: [{ label: '代表作', url: '影片網址' }]`，面板裡會出現封面，點了才載入播放器。支援 YouTube、Instagram Reels、Facebook Reels 的網址；可以放多支。影片播放時背景音樂會自動安靜。
+**代表作影片**：在那一格加 `videos: [{ label: '代表作', url: '影片網址', thumb: '選填封面圖路徑' }]`，面板裡會出現封面，點了才載入播放器。支援 YouTube、Instagram Reels、Facebook Reels 的網址；可以放多支。YouTube 會自動抓封面，IG / FB 可加上 `thumb` 放影片截圖。影片播放時背景音樂會自動安靜。
 
 **索引卡的亮點數字**：`site.stats`（最多三個）。
 

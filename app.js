@@ -42,6 +42,7 @@
     tools: '<path d="M4 7.5h9M17.5 7.5H20M4 16.5h3M11.5 16.5H20"/><circle cx="15.2" cy="7.5" r="2.2"/><circle cx="9.2" cy="16.5" r="2.2"/>',
     close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     mail: '<path d="M3.5 6.5h17v11h-17z"/><path d="M3.8 7l8.2 6.4L20.2 7"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>',
     video: '<path d="M3.5 6h17v12h-17z"/><path d="M10.2 9.4l4.8 2.6-4.8 2.6z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
     moon: '<path d="M19.6 14.6A7.9 7.9 0 1 1 9.4 4.4a6.3 6.3 0 0 0 10.2 10.2z"/>',
@@ -1823,6 +1824,7 @@
     const showCta = cta && contactId && id !== contactId && canOpen(itemById[contactId]);
     const rel = neighbors(id).map((n) => itemById[n]);
     const links = (it.links || []).filter((l) => l.url);
+    const copies = (it.copy || []).filter((cp) => cp.value);
     const isExternal = (u) => /^https?:/i.test(u);
 
     $('#panel-inner').innerHTML = `
@@ -1842,7 +1844,7 @@
         <div class="p-videos-title">${icon('video', 16)} 代表作</div>
         ${videos.map((v) => `<figure class="p-video ${v.info.kind}${v.info.vertical ? ' vertical' : ''}">
           <button class="pv-play" data-embed="${esc(v.info.embed)}" aria-label="播放${esc(v.label || '代表作')}（${v.info.name}）">
-            ${v.info.thumb ? `<img src="${esc(v.info.thumb)}" alt="" loading="lazy">` : imageOf(it) ? `<img class="pv-blur" src="${esc(imageOf(it))}" alt="">` : ''}
+            ${(v.thumb || v.info.thumb) ? `<img src="${esc(v.thumb || v.info.thumb)}" alt="" loading="lazy">` : imageOf(it) ? `<img class="pv-blur" src="${esc(imageOf(it))}" alt="">` : ''}
             <span class="pv-btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8.5 5.5l10.5 6.5-10.5 6.5z" fill="currentColor"/></svg></span>
             <span class="pv-src">${v.info.name}${v.info.vertical ? ' Reels' : ''}・點一下播放</span>
           </button>
@@ -1852,7 +1854,7 @@
       ${it.fields?.length ? `<dl class="p-fields">${it.fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
       ${it.body?.length ? `<div class="p-body">${it.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
       ${it.tags?.length ? `<div class="p-tags">${it.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
-      ${links.length ? `<div class="p-links">${links.map((l) => `<a href="${esc(l.url)}" ${isExternal(l.url) ? 'target="_blank" rel="noopener"' : ''} style="--c:${c.color}">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
+      ${(links.length || copies.length) ? `<div class="p-links">${links.map((l) => `<a href="${esc(l.url)}" ${isExternal(l.url) ? 'target="_blank" rel="noopener"' : ''} style="--c:${c.color}">${esc(l.label)} ↗</a>`).join('')}${copies.map((cp) => `<button type="button" class="p-copy" data-copy="${esc(cp.value)}" data-label="${esc(cp.label)}" style="--c:${c.color}">${icon('copy', 15)}<span>${esc(cp.label)}</span></button>`).join('')}</div>` : ''}
       ${rel.length ? `<div class="p-rel-title">${icon('link', 16)} 協作關係 <small>${rel.length}</small></div>
         <div class="p-rel">${rel.map((r) => { const rc = catById[r.cat]; const tag = canOpen(r) ? 'button' : 'div'; return `<${tag} ${canOpen(r) ? `data-go="${esc(r.id)}"` : 'class="static"'} style="--c:${rc.color}"><i>${imageOf(r) ? `<img src="${esc(imageOf(r))}" alt="">` : `<b class="mono">${esc(initial(r))}</b>`}</i><span>${esc(r.short || r.title)}</span><small>${esc(rc.label)}</small></${tag}>`; }).join('')}</div>` : ''}
       ${showCta ? `<div class="p-cta" style="--c:${catById[itemById[contactId].cat].color}"><span>${esc(cta.text)}</span><button data-go="${esc(contactId)}">${icon('mail', 16)} ${esc(cta.button)}</button></div>` : ''}
@@ -1863,6 +1865,17 @@
     $('#panel-inner').scrollTop = 0;
     $('.p-close', panel).addEventListener('click', closePanel);
     $$('[data-go]', panel).forEach((b) => b.addEventListener('click', () => openItem(b.dataset.go)));
+    $$('.p-copy', panel).forEach((b) => b.addEventListener('click', () => {
+      const val = b.dataset.copy, label = b.dataset.label;
+      const done = () => {
+        b.classList.add('copied');
+        b.querySelector('span').textContent = '已複製 ✓';
+        clearTimeout(b._t);
+        b._t = setTimeout(() => { b.classList.remove('copied'); b.querySelector('span').textContent = label; }, 1600);
+      };
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(val).then(done).catch(() => { fallbackCopy(val); done(); });
+      else { fallbackCopy(val); done(); }
+    }));
     // 影片：點了才把播放器載進來（平常只是一張封面，不拖慢網站）
     $$('.pv-play', panel).forEach((b) => b.addEventListener('click', () => {
       const f = document.createElement('iframe');
@@ -1924,23 +1937,71 @@
     refreshList();
   }
 
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+  }
+
   /* =========================================================
    *  清單檢視
    * ========================================================= */
+  function filterChipsHtml() {
+    return `<button class="chip all on" data-all>全部</button>` +
+      cats.map((c) => `<button class="chip on" data-cat="${esc(c.id)}" style="--c:${c.color}"><span class="dot"></span>${esc(c.label)}</button>`).join('');
+  }
+  function syncFilterChips() {
+    const allOn = state.active.size === cats.length;
+    $$('.chip[data-cat]').forEach((c) => c.classList.toggle('on', state.active.has(c.dataset.cat)));
+    $$('.chip.all').forEach((c) => c.classList.toggle('on', allOn));
+  }
+  function bindFilterBox(box) {
+    if (!box) return;
+    box.innerHTML = filterChipsHtml();
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-all')) {
+        state.active = new Set(cats.map((c) => c.id));
+      } else {
+        const id = b.dataset.cat;
+        const allOn = state.active.size === cats.length;
+        if (allOn) state.active = new Set([id]);           // 全開時點一個 → 只看這個
+        else if (state.active.has(id)) state.active.delete(id);
+        else state.active.add(id);
+        if (!state.active.size) state.active = new Set(cats.map((c) => c.id));
+      }
+      syncFilterChips();
+      refreshMap(); refreshList();
+    });
+  }
+
   function buildList() {
     const list = $('#list');
-    list.innerHTML = `<div class="list-inner">${cats.map((c) => {
-      const members = items.filter((i) => i.cat === c.id);
-      if (!members.length) return '';
-      return `<section class="list-group" data-cat="${esc(c.id)}" style="--c:${c.color}">
-        <h3><span class="dot"></span>${esc(c.name)}<small>${esc(c.label)}・${members.length}</small></h3>
-        <div class="list-cards">${members.map((m) => `
-          <${canOpen(m) ? 'button' : 'div'} class="list-card${canOpen(m) ? '' : ' static'}" data-id="${esc(m.id)}">
-            <i>${imageOf(m) ? `<img src="${esc(imageOf(m))}" alt="">` : `<b class="mono">${esc(initial(m))}</b>`}</i>
-            <div><b>${esc(m.title)}</b><span>${esc(m.subtitle || m.summary || '')}</span></div>
-          </${canOpen(m) ? 'button' : 'div'}>`).join('')}</div>
-      </section>`;
-    }).join('')}</div>`;
+    list.innerHTML = `<div class="list-inner">
+      <div class="list-filter-bar"><div class="list-filters" id="list-filters"></div></div>
+      ${cats.map((c) => {
+        const members = items.filter((i) => i.cat === c.id);
+        if (!members.length) return '';
+        return `<section class="list-group" data-cat="${esc(c.id)}" style="--c:${c.color}">
+          <h3><span class="dot"></span>${esc(c.name)}<small>${esc(c.label)}・${members.length}</small></h3>
+          <div class="list-cards">${members.map((m) => {
+            const open = canOpen(m);
+            const desc = open ? (m.subtitle || m.summary || '') : [m.summary, m.subtitle].filter(Boolean).join(' ');
+            return `
+            <${open ? 'button' : 'div'} class="list-card${open ? '' : ' static'}" data-id="${esc(m.id)}">
+              <i>${imageOf(m) ? `<img src="${esc(imageOf(m))}" alt="">` : `<b class="mono">${esc(initial(m))}</b>`}</i>
+              <div><b>${esc(m.title)}</b><span>${esc(desc)}</span></div>
+            </${open ? 'button' : 'div'}>`;
+          }).join('')}</div>
+        </section>`;
+      }).join('')}</div>`;
+    bindFilterBox($('#list-filters', list));
+    syncFilterChips();
     $$('button.list-card', list).forEach((b) => b.addEventListener('click', () => openItem(b.dataset.id)));
   }
   function refreshList() {
@@ -1983,26 +2044,7 @@
       } else cb.remove();
     }
 
-    const box = $('#ic-filters');
-    box.innerHTML = `<button class="chip all on" data-all>全部</button>` +
-      cats.map((c) => `<button class="chip on" data-cat="${esc(c.id)}" style="--c:${c.color}"><span class="dot"></span>${esc(c.label)}</button>`).join('');
-    box.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      if (b.hasAttribute('data-all')) {
-        state.active = new Set(cats.map((c) => c.id));
-      } else {
-        const id = b.dataset.cat;
-        const allOn = state.active.size === cats.length;
-        if (allOn) state.active = new Set([id]);           // 全開時點一個 → 只看這個
-        else if (state.active.has(id)) state.active.delete(id);
-        else state.active.add(id);
-        if (!state.active.size) state.active = new Set(cats.map((c) => c.id));
-      }
-      $$('.chip[data-cat]', box).forEach((c) => c.classList.toggle('on', state.active.has(c.dataset.cat)));
-      $('.chip.all', box).classList.toggle('on', state.active.size === cats.length);
-      refreshMap(); refreshList();
-    });
+    bindFilterBox($('#ic-filters'));
 
     $('#ic-toggle').addEventListener('click', () => {
       const card = $('#index-card');
