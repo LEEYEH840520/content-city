@@ -272,7 +272,7 @@ body.paused .live { animation: none; color: var(--muted); }
 }
 .p-links a:hover { background: var(--c); }
 .p-links a.is-line { background: #06c755; color: #fff; }
-.p-links a.is-line:hover { background: #05b04b; }
+.p-links a.is-line:hover, .p-links a.is-line:active { background: #05b04b; }
 .p-copy {
   display: inline-flex; align-items: center; gap: 6px;
   border: 1.5px solid color-mix(in srgb, var(--c) 55%, var(--line)); background: #fff;
@@ -437,6 +437,7 @@ body[data-view="list"] #index-card { display: none; }
   .p-stats { grid-template-columns: repeat(2, 1fr); }
   .p-stat b { font-size: 19px; }
   .p-links a { padding: 10px 16px; }
+  .p-copy { padding: 9px 15px; }
   .p-rel button { padding: 10px 12px; }
 
   /* 清單 */
